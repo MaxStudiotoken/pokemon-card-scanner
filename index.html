@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokemon Card Scanner</title>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --yellow: #ffd93d;
+      --red: #e53935;
+      --blue: #1e3a8a;
+      --white: #ffffff;
+      --dark: #10131a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f4d35e 0%, var(--gold) 45%, #b88918 100%);
+      color: var(--dark);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+      border: 4px solid rgba(255,255,255,0.45);
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 var(--blue);
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin: 0 0 24px;
+      color: #1d2430;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(229,57,53,0.28);
+    }
+
+    .btn-secondary {
+      background: var(--yellow);
+      color: var(--dark);
+      box-shadow: 0 10px 24px rgba(255,217,61,0.35);
+    }
+
+    .phone {
+      background: linear-gradient(180deg, #203a93, #10131a);
+      border-radius: 34px;
+      padding: 18px;
+      width: min(100%, 320px);
+      margin: 0 auto;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      border: 5px solid #2a2f3b;
+    }
+
+    .screen {
+      background: linear-gradient(180deg, #d4af37, #f3dfa0);
+      border-radius: 22px;
+      min-height: 540px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .logo-ball {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ff4a43 0 48%, #ffffff 48% 100%);
+      border: 6px solid #1b1b1b;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+
+    .logo-ball::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 6px;
+      background: #1b1b1b;
+      transform: translateY(-50%);
+    }
+
+    .logo-ball::after {
+      content: "";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 6px solid #1b1b1b;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .screen h2 {
+      margin: 0;
+      color: var(--yellow);
+      text-shadow: 3px 3px 0 var(--blue);
+      font-size: 2rem;
+    }
+
+    .screen p {
+      margin: 0;
+      font-weight: 700;
+      color: #1f2430;
+    }
+
+    .features {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.78);
+      border-radius: 22px;
+      padding: 22px;
+      border: 2px solid rgba(30,58,138,0.08);
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      line-height: 1.6;
+      color: #27303d;
+    }
+
+    .about {
+      margin-top: 36px;
+      background: #fff8de;
+      padding: 26px;
+      border-radius: 22px;
+      border-left: 8px solid var(--red);
+    }
+
+    .about h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: var(--blue);
+    }
+
+    .about p {
+      margin: 0;
+      line-height: 1.7;
+      font-size: 1.04rem;
+    }
+
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      color: #243142;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .top, .features {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .screen {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>Pokemon Card<br>Scanner</h1>
+          <p class="subtitle">
+            Nuestro proyecto es una app creada para escanear cartas, reconocerlas con inteligencia artificial y mostrar precios orientativos sin salir de la aplicación. La idea es ofrecer una experiencia rápida, visual y útil para coleccionistas, compradores y vendedores.
+          </p>
+          <div class="buttons">
+            <a href="#proyecto" class="btn btn-primary">Ver proyecto</a>
+            <a href="#funciones" class="btn btn-secondary">Funciones</a>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="logo-ball"></div>
+            <h2>Scan & Price</h2>
+            <p>Escanea cartas</p>
+            <p>Reconoce con IA</p>
+            <p>Consulta precios</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="features" id="funciones">
+        <div class="feature">
+          <h3>Escaneo rápido</h3>
+          <p>La app abre la cámara para fotografiar la carta y preparar la búsqueda de forma sencilla y cómoda.</p>
+        </div>
+        <div class="feature">
+          <h3>Reconocimiento con IA</h3>
+          <p>El objetivo del proyecto es identificar el nombre, edición y detalles de la carta automáticamente.</p>
+        </div>
+        <div class="feature">
+          <h3>Comparación de precios</h3>
+          <p>Queremos mostrar precios mínimos y máximos basados en distintas fuentes, todo dentro de la propia app.</p>
+        </div>
+      </div>
+
+      <div class="about" id="proyecto">
+        <h3>Sobre nuestro proyecto</h3>
+        <p>
+          Pokemon Card Scanner nace con la idea de unir colección, tecnología e inteligencia artificial en una sola aplicación Android. Estamos construyendo una herramienta pensada para ayudar a los usuarios a valorar sus cartas, consultar referencias de mercado y ahorrar tiempo en las búsquedas manuales. El objetivo es crear una app atractiva, moderna y fácil de usar, con una identidad visual inspirada en el mundo Pokémon y una experiencia clara para el usuario.
+        </p>
+      </div>
+
+      <div class="footer">
+        Proyecto en desarrollo · Android Studio · IA · Escáner de cartas
+      </div>
+    </div>
+  </section>
+</body>
+</html>
